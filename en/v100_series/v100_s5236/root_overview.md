@@ -19,7 +19,7 @@ This independently developed 4U dual-socket server uses high-performance V100 pr
 
 - **High-Capacity Storage Expansion**
 
-  Provides 24 front and 12 rear 3.5-inch SATA bays plus two 2.5-inch SATA system-drive bays for high-density 4U storage.
+  Provides 24 front and 12 rear 3.5-inch SATA bays plus two 2.5-inch NVMe system-drive bays for high-density 4U storage.
 
 - **High Performance and Standards Compliance**
 
@@ -57,7 +57,7 @@ This independently developed 4U dual-socket server uses high-performance V100 pr
 | Chassis | 4U |
 | Processor | 2 × SpacemiT V100 processors, 46 cores per processor, up to 2.4 GHz |
 | Memory | 16 DDR5 DIMM slots; 2 DDR5 DIMMs installed by default |
-| Storage | Front: 24 × 3.5-inch SATA drives<br>Rear: 12 × 3.5-inch SATA drives and 2 × 2.5-inch SATA drives |
+| Storage | Front: 24 × 3.5-inch SATA drives<br>Rear: 12 × 3.5-inch SATA drives and 2 × 2.5-inch NVMe drives |
 | Networking | Standard configuration: 1 × OCP 3.0 network adapter, 2 × 25GbE dual-port network interface cards |
 | I/O Expansion Slots | Supports 3 × RISER slots for 2 × network interface cards and 1 × RAID controller |
 | I/O Ports | Front: 2 × USB 3.0 ports and 1 × VGA port<br>Rear: 2 × power inputs, 1 × VGA port, 2 × USB 3.0 ports, 1 × USB Type-C debug port, and 1 × management Ethernet port |
