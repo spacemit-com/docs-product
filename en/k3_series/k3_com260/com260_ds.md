@@ -708,11 +708,20 @@ The table below lists the pin type definitions of the K3-CoM260.
 
 > **Note**
 >
-> The current K3-CoM260 design supports high-voltage (12 V to 20 V) input power only. Carrier board designs must meet the following requirements:
+> The current core board design supports only 12 V to 20 V power input. The core board must meet the following requirements:
 >
 > 1. Connect MODULE_ID (Pin 217) to 3.3 V through a pull-up resistor.
-> 2. The MODULE_ID pull-up power supply must be established before VDD_IN; otherwise, the module may fail to boot normally.
-> 3. For 5 V power mode support, please contact SpacemiT.
+> 2. The MODULE_ID pull-up supply must be established before VDD_IN is applied. Otherwise, the core board will fail to boot properly.
+> 3. To use a 5 V power supply, the core board must be hardware-modified as follows:
+>    - Remove the heatsink.
+>    - Solder the following components (see the figure below):
+>      - R8012: 0402, 0 Ω resistor
+>      - Q8004: BSS138DW-7-F ([datasheet](https://cdn-resource.spacemit.com/file/product/K3/k3_com260_MOSFET_BSS138DW-7-F_spec_WJ1004773.PDF))
+>      - Q8003: AONR21357 ([datasheet](https://cdn-resource.spacemit.com/file/product/K3/k3_com260_MOSFET_AONR21357_spec_WJ52026.PDF))
+>
+> ![](./static/com260_welding.png)
+>
+> **Warning**: The 5 V power supply modification requires hardware changes to the core board and must be performed by qualified personnel with hardware debugging experience. SpacemiT does not provide after-sales support for hardware damage caused by this modification.
 
 #### Absolute Maximum Ratings
 
@@ -722,7 +731,7 @@ The table below lists the pin type definitions of the K3-CoM260.
 |  | VCC_RTC | -0.3 | 7.0 | V |  |
 | IDDMAX | VDD_IN Imax | - | 5 | A |  |
 | VM_PIN | Voltage applied to any powered I/O pin | -0.5 | VDD + 0.2 | V | When `SYS_RESET*` is high and the relevant I/O power rail is powered, the maximum voltage is `VDD + 0.2`.<br>Before `SYS_RESET*` goes high, I/O pins must not be driven high (`>0.5V`).<br>When `SYS_RESET*` is low, the maximum voltage that may be applied to any I/O pin is `0.5V`. |
-| TOP | Operating temperature | -25 | 105 | °C |  |
+| TOP | Operating temperature | -25 | 40 | °C |  |
 | TSTG | Storage temperature | 0 | 35 | °C | K3-CoM260 KIT storage temperature |
 
 ## 5. Packaging
@@ -730,7 +739,3 @@ The table below lists the pin type definitions of the K3-CoM260.
 This section provides packaging information for the K3-CoM260.
 
 > TBD
-
-
-
-
