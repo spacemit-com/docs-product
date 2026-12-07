@@ -12,7 +12,7 @@ sidebar_position: 2
 
 | Version | Date | Description |
 | --- | --- | --- |
-| V1.4 | 2026.12.07 | Added 5 V power supply hardware modification instructions, including the component list and welding diagram; corrected the operating temperature upper limit to 40 °C |
+| V1.4 | 2026.12.07 | Added 5 V power supply hardware modification instructions, including the component list and welding diagram; adjusted operating temperature range to consumer-grade -20°C～40°C, removed industrial-grade temperature specifications |
 | V1.3 | 2026.08.25 | Updated storage capacity in ordering information, power-supply voltage specification, pin definitions, and electrical characteristics |
 | V1.2 | 2026.07.10 | Updated power-supply requirements and note |
 | V1.1 | 2026.07.09 | Updated wording and formatting |
@@ -60,8 +60,8 @@ The K3-CoM260 provides a rich set of interfaces, including MIPI-DSI, MIPI-CSI, D
 - **Advanced security protection**
   Supports M/S/U processor privilege levels, hardware protection against attacks such as Spectre and RowHammer, and hardware security technologies compliant with SM2, SM3, and SM4.
 
-- **Industrial-grade compliance**
-  The CPU cores, multi-level cache, and SRAM support ECC design, enabling stable and reliable sustained compute performance over an ambient temperature range of $-40^\circ\text{C}$ to $85^\circ\text{C}$ and meeting the stringent requirements of industrial applications.
+- **Stability and reliability**
+  The CPU cores, multi-level cache, and SRAM support ECC design, delivering stable and reliable sustained compute performance over a consumer-grade temperature range of -20 °C ～ 40 °C. (For industrial-grade versions, please contact sales; to be released later.)
 
 ### 1.3 Applications
 
@@ -732,7 +732,7 @@ The table below lists the pin type definitions of the K3-CoM260.
 |  | VCC_RTC | -0.3 | 7.0 | V |  |
 | IDDMAX | VDD_IN Imax | - | 5 | A |  |
 | VM_PIN | Voltage applied to any powered I/O pin | -0.5 | VDD + 0.2 | V | When `SYS_RESET*` is high and the relevant I/O power rail is powered, the maximum voltage is `VDD + 0.2`.<br>Before `SYS_RESET*` goes high, I/O pins must not be driven high (`>0.5V`).<br>When `SYS_RESET*` is low, the maximum voltage that may be applied to any I/O pin is `0.5V`. |
-| TOP | Operating temperature | -25 | 40 | °C |  |
+| TOP | Operating temperature | -20 | 40 | °C |  |
 | TSTG | Storage temperature | 0 | 35 | °C | K3-CoM260 KIT storage temperature |
 
 ## 5. Packaging
