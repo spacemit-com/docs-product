@@ -12,6 +12,7 @@ sidebar_position: 2
 
 | Version | Date | Description |
 | --- | --- | --- |
+| V1.4 | 2026.12.07 | Added 5 V power supply hardware modification instructions, including the component list and welding diagram; corrected the operating temperature upper limit to 40 °C |
 | V1.3 | 2026.08.25 | Updated storage capacity in ordering information, power-supply voltage specification, pin definitions, and electrical characteristics |
 | V1.2 | 2026.07.10 | Updated power-supply requirements and note |
 | V1.1 | 2026.07.09 | Updated wording and formatting |
