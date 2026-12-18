@@ -30,7 +30,7 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 
 | Button   | Description    |
 | ---------- | -------- |
-| **PWR (Power Button)**      | - **Shutdown → 1s press:** Power on<br>- **Standby → 1s press:** Wake up<br>- **Normal operation → 3s press:** Forced power-off |
+| **PWR (Power Button)** | - **Off:** Press and release after approximately 1 second to power on<br>- **Standby:** Press and release after approximately 1 second to wake the system<br>- **Normal operation:** Hold for approximately 3 seconds to force power off |
 | **RST (Reset Button)**      | - **Short press:** System reset (cold reboot)                                                                                   |
 | **FDL (Firmware Download)** | - **Hold while powering on / resetting:** Enter firmware flashing mode                                                          |
 
@@ -40,14 +40,11 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 
 #### Power & Firmware Download Port (PWR)
 
-- Connector type: **USB Type-C**
-- Supports **USB-PD** power profiles: 5V/3A, 9V/3A, 12V/3A
-- In firmware download mode, the port functions as both **power input** and **USB Device**, allowing the host PC to detect the board and perform flashing operations.
+- Connector: **USB Type-C**
+- Supports USB-PD input at **5 V/3 A, 9 V/3 A, and 12 V/3 A**.
+- In firmware download mode, the port supplies power and functions as a USB device. Connect it to a host computer to detect the board and flash firmware.
 
-> **Important:**
->
-> - A USB cable with **data lines** is required. Charge-only cables are not supported for flashing.
-> - To ensure reliable system upgrade, use a USB power source capable of **≥10W**.
+> **Important:** Use a USB cable with data lines; charge-only cables do not support flashing. For a stable firmware update, ensure the USB power source can supply at least **10 W**.
 
 ![Type-C](./static/XLvWbnBe6oKzrpxa5Uzc9mKnnKg.png)
 
@@ -71,16 +68,15 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 #### MIPI DSI Display Interface (DISPLAY)
 
 - Connector: **15-pin, 1.0 mm FFC**
-- **MIPI DSI 2-lane**, includes I²C control channel and touch support
-- When only a MIPI panel is connected → it becomes the **primary display**
-- When both MIPI and HDMI displays are connected → MIPI is the **default primary display**; HDMI acts as extended display
-  (primary display can be changed in OS settings)
+- **2-lane MIPI DSI** interface with an I²C control channel and touch support
+- With only a MIPI display connected, it is the primary display.
+- When MIPI and HDMI displays are connected together, MIPI is the default primary display and HDMI is the extended display. Change the primary display in the operating system settings if needed.
 
 > **Important:** Hot-plug for MIPI devices is **not supported**.
 
 ![DISPLAY](./static/Lxfobq9KFojMdVxzOQvc6AeTnAi.png)
 
-#### Camera Interface CAMERA0
+#### Camera Input Interface CAMERA0
 
 - Connector: **22-pin, 0.5 mm FFC**
 - Compatible camera modules listed in:
@@ -90,7 +86,7 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 
 > **Note:** For MIPI camera connection instructions and troubleshooting, see [MIPI Camera Usage and FAQ](https://www.spacemit.com/community/document/info?lang=en&nodepath=software/SDK/bianbu/user_guide/LXQt/Camera_FAQ.md).
 
-#### Camera Interface CAMERA1
+#### Camera Input Interface CAMERA1
 
 - Connector: **15-pin, 1.0 mm FFC**
 - Compatible camera modules listed in the **[K1 AVL](https://cdn-resource.spacemit.com/file/%E8%8A%AF%E7%89%87/K1/K1_Key_Parts_AVL-V2.6-20251119.xlsm)**
@@ -99,9 +95,8 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 
 #### Audio Interface (AUDIO)
 
-- Standard **3.5 mm TRRS audio jack**
-- Backed by **ES8326** audio codec
-- Selectable in the system audio settings for playback/recording tests
+- Standard **3.5 mm audio jack**
+- Uses the **ES8326 audio codec**. Select the interface in the operating system’s audio settings to test audio.
 
 #### 1G Ethernet Port (1G ETH)
 
@@ -140,11 +135,11 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 #### GPIO Header
 
 - Connector: **2×20, 2.54 mm pitch**
-- **PIN2 / PIN4:** 5V output (up to 1A) for fans or expansion boards
-- **PIN6 / PIN8 / PIN10:** GND / debugUART_TX / debugUART_RX
-- For more details about GPIO usage, visit the document **[GPIO](https://www.spacemit.com/community/document/info?lang=en&nodepath=software/SDK/buildroot/k1_buildroot/device/peripheral_driver/02-GPIO.md)**
-- For more about extended IO definition, visit the document **[MUSE Pi/MUSE Pi Pro Expansion I/O Definitions](https://www.spacemit.com/community/document/info?lang=en&nodepath=software/SDK/bianbu/user_guide/LXQt/MUSEPi_and_MUSEPiPro_expansion_IO_pinout.md)**
-- GPIO voltage domain: **3.3V**, supports multi-function pinmux
+- **PIN2 / PIN4:** 5 V output (up to 1 A) for fans or expansion boards
+- **PIN6 / PIN8 / PIN10:** GND / debugUART_TX / debugUART_RX (from the host perspective)
+- For GPIO usage, see the [GPIO guide](https://www.spacemit.com/community/document/info?lang=en&nodepath=software/SDK/buildroot/k1_buildroot/device/peripheral_driver/02-GPIO.md).
+- For the MUSE Pi / MUSE Pi Pro expansion I/O pin definitions, see the [expansion I/O pinout](https://www.spacemit.com/community/document/info?lang=en&nodepath=software/SDK/bianbu/user_guide/LXQt/MUSEPi_and_MUSEPiPro_expansion_IO_pinout.md).
+- GPIO voltage level: **3.3 V**; pins support multiplexed functions.
 
 ![GPIO](./static/CRNsbxdgGodPOsxIdqAcGEyJnqb.png)
 
@@ -152,8 +147,8 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 
 | Module | Description  |
 | --- | --- |
-| Processor | SpacemiT M1, 8-core 64-bit RISC-V processor with 2 TOPS AI power |
-| Display | - HDMI 1.4 (up to 1080P@60Hz)<br>- 2-lane MIPI DSI FPC (up to 1080P@60Hz) |
+| Processor | SpacemiT M1, 8-core 64-bit RISC-V processor with 2.0 TOPS AI performance |
+| Display | - HDMI 1.4 Type-A (up to 1080p @ 60 Hz)<br>- 2-lane MIPI DSI FPC (up to 1080p @ 60 Hz) |
 | Memory | LPDDR4X @ 2400MT/s, 8GB / 16GB options |
 | Local Storage | eMMC 5.1, 64GB / 128GB options |
 | Storage Expansion | - M.2 M-Key connector, 2230 size NVMe SSD <br>- MicroSD slot, supports UHS-II |
@@ -164,7 +159,7 @@ MUSE Pi Pro comes in a compact 1.8-inch board form factor, designed to deliver e
 | Debug | UART TTL debug port + 3 buttons: reset / power / flash |
 | I/O Expansion | - Standard M.2 M-Key slot (2230, supports SSD, PCIe-to-SATA, PCIe comm boards, etc.)<br>- Full-size miniPCIe slot (supports 4G/5G, PCIe wireless/network modules)<br>- 40-pin standard GPIO interface |
 | MIPI Interfaces | - 1 x 2-lane MIPI DSI FPC 15-pin interface<br>- 1 x 4-lane MIPI CSI FPC 22-pin interface, 1 x 2-lane MIPI CSI FPC 15-pin interface |
-| Form Factor | Single-board computer, FEMTO-ITX dimensions, 85x56mm (credit card size) |
+| Form Factor | Single-board computer, FEMTO-ITX form factor, 85 mm × 56 mm (approximately credit-card sized) |
 | OS | Bianbu Desktop, Ubuntu, OpenKylin, Deepin, Fedora and other OSs |
 | Power | USB-PD: 5V/9V/12V @ 3A |
 | Reliability | - ESD: ±4kV contact / ±8kV air, CE/FCC compliant<br>- Available in consumer-grade (-20°C to 70°C) or industrial-grade (-40°C to 85°C) versions |
@@ -188,59 +183,42 @@ Since MUSE Pi Pro is a single-board computer, some peripherals are needed for wo
 
 ![](./static/EpmwbwKeSofjCIxP91pcBHq4nCh.png)
 
-### 3.2 Start Up
+### 3.2 Powering On
 
-Once all necessary peripherals are connected, simply power on MUSE Pi Pro to start up.
+Connect the required peripherals and power on the MUSE Pi Pro. On first boot, follow [3.3 Initial Setup](#33-initial-setup) to configure the system.
 
-After powering on at the first time, MUSE Pi Pro needs some configurations as described in the following section.
+### 3.3 Initial Setup
 
-### 3.3 Configuring MUSE Pi Pro At The First Boot
-
-MUSE Pi Pro supports UEFI boot and configuration. After powering on, the boot medium can be selected and the computer setup can be personalized.
-
-Within 3 seconds of powering on, press the **F2 key** to enter the UEFI setup interface.
+K1 MUSE Pi Pro supports UEFI boot and configuration. Press **F2** within 3 seconds of powering on to enter UEFI setup, where you can select the boot medium and configure boot options.
 
 ![](./static/UzeVbTmnCowOmExaIswcyc1qnmf.png)
 
 #### UEFI Configuration Guide
 
-The following functions are available:
+The UEFI setup interface provides the following functions:
 
-- **Boot Manager Menu**
-  Enter the Boot Manager menu, then use the **↑ **and** ↓ keys** to select the boot medium among
-
-  - EMMC storage
-  - SSD
-  - USB drive
-  - SD card
-
-   It is also possible to enter the UEFI shell command line interface.
+- **Boot Manager**
+  Use the **↑** and **↓** keys to select eMMC, SSD, USB drive, or SD card as the boot device. You can also select the UEFI Shell.
 
   ![](./static/DussbQopfo5C9RximKGcgFAenUc.png)
   
-- **Boot Maintenance Manager Menu**
-  Enter the Boot Maintenance Manager menu, then select "**Boot Options**," then choose "**Change Boot Order**" to set the boot medium priority. Use **+** and **- keys** to adjust the boot order.
-  After pressing the **Enter key**, select "**Commit Changes and Exit**" to apply the changes and exit, returning to the main menu. Press the **F10 key** to save the settings.
+- **Boot Maintenance Manager**
+  Open **Boot Options** and select **Change Boot Order**. Use **+** and **-** to adjust the boot priority. Press **Enter**, select **Commit Change and Exit**, then press **F10** to save the settings.
   ![](./static/G983bN6RMonWDXxmz09cksH4nDb.png)
 
 - **UEFI Interactive Shell**
-  MUSE Pi Pro supports UEFI Interactive Shell V2.2.
-  Upon first entering the UEFI Interactive Shell, all detected storage devices will be displayed.
-  After pressing any key (except **Esc**) or waiting 5 seconds, the EFI Shell will be ready to execute commands.
-  Type "**help**" to display the supported commands and related help information.
+  On first entry, the shell displays the detected storage devices. Press any key except **Esc**, or wait 5 seconds, before entering commands. Type `help` to list supported commands and their descriptions.
   ![](./static/Unf4bd8KIoIzihx4ehKcJr5Gngc.png)
 
-Open source **UEFI** firmware repository for **Bianbu Linux**:
+**Open-source UEFI repositories from SpacemiT:**
  - [edk2](https://gitee.com/bianbu-linux/edk2)
  - [edk2-platforms](https://gitee.com/bianbu-linux/edk2-platforms)
 
 Refer to [UEFI firmware development for MUSE Pi Pro](https://mp.weixin.qq.com/s/s7S3pQesObrmAF_56Cq9Lg) for more details.
 
-#### Bianbu Desktop OS Configuration Guide
+#### Bianbu OS Setup Guide
 
-If the **F2 key** is not pressed within 3 seconds after powering on the MUSE Pi Pro, by default it will boot from the onboard storage medium and launch the pre-installed Bianbu Desktop operating system.
-
-A configuration wizard will be run upon first startup that includes the following steps.
+If you do not press **F2** within 3 seconds of powering on the MUSE Pi Pro, the system boots from onboard storage and starts the preinstalled Bianbu Desktop OS. On first boot, follow the configuration wizard. Connect a display, keyboard, and mouse to complete setup.
 
 1. System Language
 
@@ -280,9 +258,9 @@ A configuration wizard will be run upon first startup that includes the followin
 
    ![](./static/G8R3bsqhcosIAYxrP8oc8FBGn4d.png)
 
-7. Configuration completed
+7. Setup Complete
 
-   When the configuration is completed, click "Start using Bianbu" thus MUSE Pi Pro will enter the desktop of Bianbu OS.
+   When setup is complete, click **Start using Bianbu** to open the desktop.
 
    ![](./static/AjGmbBkM2o8culxW4BmcWJw1nFg.png)
 
@@ -315,6 +293,8 @@ A configuration wizard will be run upon first startup that includes the followin
 
     to proceed with the firmware flashing operation
 
+**Note:** Download the system image from [K1 Bianbu](https://www.spacemit.com/community/resources-download/Images%20Collects/K1/Bianbu).
+
 ![](./static/RoFhbwRnEodBcAxCeQfcpArdnLb.png)
 
 ### 4.2 Serial Port Debugging
@@ -325,42 +305,25 @@ The host computer is normally connected to the TX, RX and GND of the MUSE Pi via
 
 ![](./static/Q0H1bvBILoAzVwxGIudczWwLn0g.png)
 
-#### Debugging Under Windows OS
+#### Windows Serial Debugging
 
-Let’s take the “**MobaXterm**” software tool as example.
-
-Firstly, please connect the hardware serial port correctly and confirm that there is a COM port displayed in the port list of the device manager, as shown below.
+For this example, use MobaXterm. Connect the USB-to-TTL adapter to the board’s TX, RX, and GND pins, then check Device Manager to confirm that a COM port appears. In MobaXterm, select **Sessions** → **New Session** → **Serial**, choose the detected COM port, set the speed to **115200**, and click **OK** to open the serial terminal.
 
 ![](./static/E1p9bnV5voQcKbxQrvncVFnLn3b.png)
 
-Open the “MobaXterm” software tool then select “Sessions” - “New Session” (1) in the screen appearing. In the pop-up dialog box appearing,
-
-- Select “Serial” (2)
-- Select the corresponding COM port identified above for “Serial port” (3)
-- Select “115200” for “Speed” (4)
-- Click “OK” (5)
-
-as shown below.
-
 ![](./static/FPsyb2sIMoIdMtxUFHvcysLinq9.png)
-
-Thus the print page will be entered as shown below.
 
 ![](./static/OOH8bf04ZoFZ9sxt4JDc7Qown9b.png)
 
 ## 5. Precautions
 
-The MUSE Pi Pro is designed for home, office, and industrial environments. Before operation, please read the following precautions:
+The MUSE Pi Pro is designed for home, office, and industrial environments. Read these precautions before operating the board:
 
-1. Do not hot-plug the display interface, CSI interface, or any expansion board under any circumstances.
-
-2. Before unboxing and installing the single-board computer, take appropriate electrostatic discharge (ESD) protection measures to prevent hardware damage.
-
-3. When handling the single-board computer, hold it by the edges. Avoid touching any exposed metal components to prevent potential ESD damage to onboard devices.
-
-4. Place the board on a dry, flat surface, ensuring it is kept away from heat sources, electromagnetic interference (EMI), radiation sources, and EMI-sensitive equipment (e.g., medical devices).
-
-5. Ensure proper ventilation. For continuous full-load operation of 72 hours or longer, install the original heatsink or apply sufficient and effective cooling measures.
+1. Do not hot-plug the display interface, CSI interface, or any expansion board.
+2. Before unpacking or installing the board, take appropriate ESD precautions to prevent hardware damage.
+3. Hold the board by its edges when handling it. Avoid touching exposed metal components to prevent ESD damage.
+4. Place the board on a dry, level surface, away from heat sources, electromagnetic interference, radiation sources, and EMI-sensitive equipment such as medical devices.
+5. Ensure adequate ventilation. For continuous full-load operation lasting 72 hours or longer, install the manufacturer’s heatsink or provide adequate cooling.
 
 ## 6. Open-Source Resources
 
@@ -464,7 +427,7 @@ The development board supports a 40-pin dual-row header. The pin assignments are
 | 5 | AP_I2C4_SCL_3V3 | GND | 6 |
 | 7 | GPIO_70_3V3 | UART0_TXD_3V3 | 8 |
 | 9 | GND | UART0_RXD_3V3 | 10 |
-| 11 | GPIO_71_3V3 | GPI0_74_3V3 | 12 |
+| 11 | GPIO_71_3V3 | GPIO_74_3V3 | 12 |
 | 13 | GPIO_72_3V3 | GND | 14 |
 | 15 | GPIO_73_3V3 | GPIO_91_3V3 | 16 |
 | 17 | VCC3V3_SYS | GPIO_92_3V3 | 18 |
@@ -482,9 +445,7 @@ The development board supports a 40-pin dual-row header. The pin assignments are
 
 ### 7.4 UART Debug Interface
 
-The board provides UART debugging via Pin 6, 8, and 10 of the 40-pin header for X60 debugging.
-On the host controller side, the pin order from top to bottom is:
-GND → RX → TX
+Pins 6, 8, and 10 of the 40-pin header can be used for UART debugging. Their signals are GND, UART0_TXD, and UART0_RXD, respectively.
 
 ![](./static/Q0H1bvBILoAzVwxGIudczWwLn0g.png)
 
