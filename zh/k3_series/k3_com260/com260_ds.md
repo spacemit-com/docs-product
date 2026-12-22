@@ -12,6 +12,7 @@ sidebar_position: 2
 
 | 版本 | 日期 | 修订说明 |
 | --- | --- | --- |
+| V1.5 | 2026.12.22 | 更新 MIPI_CSI 类型 |
 | V1.4 | 2026.12.07 | 新增 5 V 供电硬件改装说明（含器件清单及焊接示意图）；工作温度范围调整为消费级 -20°C～40°C，移除工业级温度标注 |
 | V1.3 | 2026.08.25 | 更新订货型号存储容量信息、供电电压规格、引脚定义及电气特性参数 |
 | V1.2 | 2026.07.10 | 更新供电要求及注意事项 |
@@ -116,8 +117,8 @@ K3-CoM260 模块框图如下图所示。
 | MIPI_CSI2_DNx[1:0] | I | CSI2 DATA LANE ± |
 | MIPI_CSI3_DxP[1:0] | I | CSI3 DATA LANE ± |
 | MIPI_CSI3_DxN[1:0] | I | CSI3 DATA LANE ± |
-| MIPI_CSIx_CLKN[3:0] | O | CSI Clock LANE ± |
-| MIPI_CSIx_CLKP[3:0] | O | CSI Clock LANE ± |
+| MIPI_CSIx_CLKN[3:0] | I | CSI Clock LANE ± |
+| MIPI_CSIx_CLKP[3:0] | I | CSI Clock LANE ± |
 
 #### DP 1.2
 

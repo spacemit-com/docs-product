@@ -12,6 +12,7 @@ sidebar_position: 2
 
 | Version | Date | Description |
 | --- | --- | --- |
+| V1.5 | 2026.12.22 | Updated MIPI_CSI type |
 | V1.4 | 2026.12.07 | Added 5 V power supply hardware modification instructions, including the component list and welding diagram; adjusted operating temperature range to consumer-grade -20°C～40°C, removed industrial-grade temperature specifications |
 | V1.3 | 2026.08.25 | Updated storage capacity in ordering information, power-supply voltage specification, pin definitions, and electrical characteristics |
 | V1.2 | 2026.07.10 | Updated power-supply requirements and note |
@@ -117,8 +118,8 @@ The tables below list the main interfaces of the K3-CoM260 and their related cha
 | MIPI_CSI2_DNx[1:0] | I | CSI2 DATA LANE ± |
 | MIPI_CSI3_DxP[1:0] | I | CSI3 DATA LANE ± |
 | MIPI_CSI3_DxN[1:0] | I | CSI3 DATA LANE ± |
-| MIPI_CSIx_CLKN[3:0] | O | CSI Clock LANE ± |
-| MIPI_CSIx_CLKP[3:0] | O | CSI Clock LANE ± |
+| MIPI_CSIx_CLKN[3:0] | I | CSI Clock LANE ± |
+| MIPI_CSIx_CLKP[3:0] | I | CSI Clock LANE ± |
 
 #### DP 1.2
 
