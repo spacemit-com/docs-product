@@ -9,3 +9,4 @@ sidebar_position: 4
 - [技术白皮书](rv2768_white_paper.md)
 - [Redfish 接口说明](rv2768_redfish.md)
 - [Cluster Server 用户手册](cluster_server_um.md)
+- [ClusterCloud 用户手册](clustercloud_um.md)
