@@ -9,3 +9,4 @@ sidebar_position: 4
 - [Technical White Paper](rv2768_white_paper.md)
 - [Redfish API Reference](rv2768_redfish.md)
 - [Cluster Server User Manual](cluster_server_um.md)
+- [ClusterCloud User Manual](clustercloud_um.md)
